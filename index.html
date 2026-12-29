@@ -411,7 +411,7 @@ const ROLES = {
     ]
   },
   coord: {
-    name: 'المنسق', person: 'موزه الحسانية', ini: 'م', desc: '25 زوجًا · الدفعة العاشرة',
+    name: 'المنسق', person: 'موزه الحسانية', ini: 'م', desc: '25 حالة · الدفعة العاشرة',
     home: 'coord.board',
     nav: [
       { k: 'coord.board', t: 'من تعثر', i: 'grid' },
@@ -571,7 +571,7 @@ function ROLE_PAGE() {
     ent: ['سالم الحارثي · ورشة نجارة', 'جلستك القادمة، خطتك، مهمتك'],
     mentor: ['م. عامر ابراهيم · 3 رواد أعمال', 'روادك، سجل الجلسة، الإحالات'],
     spec: ['أ. أحمد الكيلاني · محاسبة وضرائب', 'حالتك، تقرير الحالة، مواعيد الرد'],
-    coord: ['موزه الحسانية · 25 زوجًا', 'من تعثر، البوابات، الحالات'],
+    coord: ['موزه الحسانية · 25 حالة', 'من تعثر، البوابات، الحالات'],
     manager: ['50 رائد أعمال', 'لوحة الدفعة، التقارير، الأداء']
   };
   const icons = { ent: 'briefcase', mentor: 'users', spec: 'shield', coord: 'grid', manager: 'chart' };
@@ -657,7 +657,7 @@ SCREENS['coord.portals'] = {
       <div class="row">
         <div style="display:flex;align-items:center;gap:12px">
           <span style="width:42px;height:42px;border-radius:13px;background:#EEF1FC;color:var(--navy);display:flex;align-items:center;justify-content:center">${ic('grid', 21)}</span>
-          <div><div class="mid" style="font-size:16px">منسق التوجيه</div><div class="small muted">${n('25')} زوجًا · ${n('3')} حالات مفتوحة · ${n('4')} تنبيهات اليوم</div></div>
+          <div><div class="mid" style="font-size:16px">منسق التوجيه</div><div class="small muted">${n('25')} حالة · ${n('3')} حالات مفتوحة · ${n('4')} تنبيهات اليوم</div></div>
         </div>
         ${chip('محدد', 'lav')}
       </div>
@@ -1198,7 +1198,7 @@ SCREENS['spec.report'] = {
 /* 16 — لوحة المنسق */
 SCREENS['coord.board'] = {
   role: 'coord', nav: 'coord.board',
-  title: 'من تعثر هذا الأسبوع', sub: `${n('25')} زوجًا · الدفعة العاشرة`,
+  title: 'من تعثر هذا الأسبوع', sub: `${n('25')} حالة · الدفعة العاشرة`,
   chips: [chip('4 تنبيهات', 'rose')],
   body: () => `
     <div class="stats c2">
@@ -1384,10 +1384,10 @@ SCREENS['manager.batch'] = {
     </div>
 
     <div class="card mt14">
-      <div class="row mb10"><span class="mid">7 أزواج تحتاج تدخلًا من 50</span></div>
+      <div class="row mb10"><span class="mid">7 حالات تحتاج تدخلًا من 50</span></div>
       <div class="tbl-wrap">
         <table class="tbl">
-          <thead><tr><th>الزوج</th><th>الشهر</th><th>المشكلة</th><th>الإجراء</th><th>المسؤول</th></tr></thead>
+          <thead><tr><th>الحالة</th><th>الشهر</th><th>المشكلة</th><th>الإجراء</th><th>المسؤول</th></tr></thead>
           <tbody>
             <tr><td>سالم الحارثي</td><td>4</td><td class="wrap">معلم متأخر · سجل متأخر</td><td>${chip('تصحيح', 'cream')}</td><td>المنسق</td></tr>
             <tr><td>خالد الرواحي</td><td>4</td><td class="wrap">بلا جلسة ${n('21')} يومًا</td><td>${chip('إدار 3أ', 'rose')}</td><td>مدير البرنامج</td></tr>
@@ -1422,7 +1422,7 @@ SCREENS['manager.report'] = {
       ['نسبة الاستبدال', '< 10%', '8%', '6%', 1],
       ['رواد نشطون على المنصة', '80%', '71%', '77%', 0]
     ].map((r) => `<tr><td>${r[0]}</td><td>${n(r[1])}</td><td>${n(r[2])}</td><td>${n(r[3])}</td><td>${chip(r[4] ? 'داخل الهدف' : 'تحت الهدف', r[4] ? 'lav' : 'cream')}</td></tr>`).join('');
-    const reps = ['تقرير الأزواج', 'تقرير المعالم', 'تقرير الإحالات', 'تقرير الالتزام', 'تقرير الأرقام المالية', 'تقرير منتصف المدة والتخرج', 'تقرير الأثر 6 و12 شهرًا', 'التقرير السنوي للقيادة']
+    const reps = ['تقرير الحالات', 'تقرير المعالم', 'تقرير الإحالات', 'تقرير الالتزام', 'تقرير الأرقام المالية', 'تقرير منتصف المدة والتخرج', 'تقرير الأثر 6 و12 شهرًا', 'التقرير السنوي للقيادة']
       .map((r) => `<div class="item"><div class="l"><div class="nm" style="font-weight:500">${r}</div></div><button class="btn ghost tiny" data-act="save">تصدير</button></div>`).join('');
     return `
     <div class="grid2 w6040">
